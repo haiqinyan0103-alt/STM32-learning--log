@@ -55,9 +55,10 @@ void EXTI15_10_IRQHandler(void)//这个不放头文件声明，自会执行
 {
 	if(EXTI_GetFlagStatus(EXTI_Line14) == SET )
 	{
+		Delay_ms(10);//避免抖动（仅适用于本实验）
 		EXTI_ClearITPendingBit(EXTI_Line14);//传感器触发只会标志1，不手动代码清除变0会卡在中断函数
 		CountSensor_Count++;//实现计数
-		Delay_ms(10);//减少传感器过于敏锐次数一次加很多的干扰
+		
 	}
 	
 	
